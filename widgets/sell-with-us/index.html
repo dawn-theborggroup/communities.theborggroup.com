@@ -146,7 +146,7 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
     [].forEach.call(document.querySelectorAll('.tab'),function(t){t.setAttribute('aria-selected',t.getAttribute('data-mode')===m?'true':'false')});size();}
   [].forEach.call(document.querySelectorAll('.tab'),function(t){t.addEventListener('click',function(){set(t.getAttribute('data-mode'))})});
   var q=(location.search.match(/[?&]mode=(expired|fresh)/)||[])[1]; if(q)set(q);
-  function size(){try{var b=document.body;b.style.minHeight='0';w.style.flex='none';var h=document.documentElement.scrollHeight;b.style.minHeight='';w.style.flex='';parent.postMessage({borgWidget:'sell-with-us',height:h},'*')}catch(e){}}
+  function size(){try{var gb=document.querySelector('.goldbar');var h=w.offsetHeight+(gb?gb.offsetHeight:0);parent.postMessage({borgWidget:'sell-with-us',height:h},'*')}catch(e){}}
   window.addEventListener('load',size);window.addEventListener('resize',size);
   var f=document.getElementById('f');
   f.addEventListener('submit',function(e){
