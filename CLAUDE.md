@@ -23,6 +23,12 @@ automatically from the `main` branch. Every file here is the original, complete 
 - Lead forms use Netlify Forms: every `<form name="...">` must keep `data-netlify="true"`
   (and `netlify-honeypot="bot-field"` where a bot-field input exists).
 - `widgets/sell-with-us/` is embedded on the www.theborggroup.com homepage by iframe.
+- `assets/tbg-bar.js` is loaded by **www.theborggroup.com** (the BoldTrail site) from its
+  Custom Footer Code box. It draws the "What is your home worth" bar and reports the GA4
+  click events. It lives here because BoldTrail's footer code box stops rendering past
+  ~15,008 characters and strips backslashes from saved code, which silently breaks regexes.
+  Change it here and open a pull request; never paste that code back into BoldTrail.
+  The community pages still carry their own inline copy of the bar (from #8).
 - Market report numbers load live from https://borg-market-data.netlify.app/ (a separate site,
   refreshed by a daily scheduled task); this repository holds only the report pages.
 - Every page carries the same canonical footer and the Google Analytics tag G-Q8YTWVXK2J.
