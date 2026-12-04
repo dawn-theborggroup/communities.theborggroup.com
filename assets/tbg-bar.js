@@ -96,24 +96,18 @@
   } catch (e) {}
 
   function addStyles() {
-    // Only request Jost if the host page has not already asked for it.
+    // This file is loaded only by theborggroup.com, whose BoldTrail body code
+    // already requests Jost. A second request here is one more render-blocking
+    // stylesheet in <head> on the critical path, and the runtime guard that used
+    // to sit here did not reliably prevent it: this script is deferred, but on a
+    // live page it still ran before the body code had injected its link, so it
+    // saw nothing to skip and added its own anyway (confirmed on the homepage
+    // Dec 4 2026, two of our font requests still present after the guard shipped).
     //
-    // Measured on the homepage Dec 4 2026: five separate render-blocking
-    // stylesheet requests to fonts.googleapis.com, three of them ours and
-    // duplicates of one another (this file, the FAQ block and the contact
-    // block each loaded their own). Every one of them sits in <head> on the
-    // critical path, and the page was scoring 47 on mobile with a 11.4s
-    // largest-contentful-paint. A font the page has already requested does
-    // not need requesting again.
-    //
-    // The guard keeps this file self-contained for any page that does NOT
-    // already load Jost: there, it still loads it itself.
-    if (!document.querySelector('link[href*="fonts.googleapis.com"][href*="Jost"]')) {
-      var font = document.createElement('link');
-      font.rel = 'stylesheet';
-      font.href = 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap';
-      document.head.appendChild(font);
-    }
+    // The CSS below already falls back to sans-serif, so the worst case if the
+    // host page ever stops loading Jost is that the bar renders in the system
+    // font. That is a cosmetic risk worth taking to get a request off the
+    // critical path of a page scoring 53 on mobile.
 
     var css = document.createElement('style');
     css.textContent = [
