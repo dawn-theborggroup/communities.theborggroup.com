@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8YTWVXK2J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q8YTWVXK2J');
+</script>
 <style>
 :root{--ch:#242428;--chs:#3A3A3E;--rose:#C4947A;--rosem:#D4A898;--rosel:#EAD8CF;--silver:#B8BEC8;--silverl:#E4E7ED;--silverd:#7A8290;--gold:#C8A96E;--cream:#FAF8F4;--creamw:#F5F0EA}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -149,14 +156,27 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
   function size(){try{var gb=document.querySelector('.goldbar');var h=w.offsetHeight+(gb?gb.offsetHeight:0);parent.postMessage({borgWidget:'sell-with-us',height:h},'*')}catch(e){}}
   window.addEventListener('load',size);window.addEventListener('resize',size);
   var f=document.getElementById('f');
+
+  // Funnel instrumentation. Until Dec 2026 this widget carried no analytics
+  // at all, so a visitor who opened it and gave up left no trace anywhere:
+  // Netlify only records completed submissions, and the generate_lead call
+  // below could never fire because window.gtag did not exist in this frame.
+  // These three events make the drop-off visible.
+  function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(x){}}
+  ev('sell_widget_view',{mode:(w.getAttribute('data-mode')||'unknown')});
+  var started=false;
+  f.addEventListener('input',function(e){
+    if(started)return; if(!e.target||e.target.name==='bot-field')return;
+    started=true; ev('sell_widget_start',{first_field:e.target.name||'unknown'});
+  },true);
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.checkValidity()){f.reportValidity();return}
     var b=document.getElementById('go');b.disabled=true;b.textContent='Sending…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
       .then(function(r){if(!r.ok)throw 0;document.getElementById('formwrap').style.display='none';document.getElementById('thanks').style.display='block';size();
-        try{if(window.gtag)gtag('event','generate_lead',{form:'sell-with-us'})}catch(x){}})
-      .catch(function(){document.getElementById('err').style.display='block';b.disabled=false;b.textContent='Show me the plan'});
+        ev('generate_lead',{form:'sell-with-us'})})
+      .catch(function(){ev('sell_widget_error');document.getElementById('err').style.display='block';b.disabled=false;b.textContent='Show me the plan'});
   });
 })();
 </script>
