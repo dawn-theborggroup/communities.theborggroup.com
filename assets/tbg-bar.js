@@ -63,8 +63,24 @@
     else if (h.indexOf('/pages/contact-us') > -1) ev('contact_click', { link_text: t });
   }, true);
 
-  // The contact form sends people to the thank-you page when it succeeds.
-  if (/^\/pages\/thank-you/i.test(location.pathname)) ev('contact_form_submit');
+  // Contact form attempts.
+  //
+  // This used to watch for a /pages/thank-you landing, which never happens: the
+  // contact form posts by script and swaps itself for a thank-you message in
+  // place, so nobody ever changes page. The event could not fire at all.
+  //
+  // We listen for the submit instead, in the capture phase so it runs whatever
+  // the page's own handler does with the event. That records the ATTEMPT, not
+  // the delivery — which is the more useful of the two here, because the form
+  // shows "Thank you!" whether or not the send actually succeeded. If these
+  // events ever outnumber what lands in Netlify, submissions are failing
+  // silently and nobody would otherwise know.
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM') return;
+    if ((f.getAttribute('name') || '').toLowerCase() !== 'contact') return;
+    ev('contact_form_submit', { form_id: f.id || 'unnamed' });
+  }, true);
 
   /* ---------------------------------------------------------------------
    * 2) The bar itself
