@@ -147,14 +147,14 @@
     q.className = 'q';
     // Two messages: the full one on desktop, a short one on phones so the
     // bar stays a single line instead of wrapping to three.
-    q.innerHTML = '<span class="lg">What is your home worth <b>in today’s market?</b>' +
-                  ' We’ll show you what’s selling near you.</span>' +
-                  '<span class="sm">What’s your <b>home worth?</b></span>';
+    q.innerHTML = '<span class="lg">See what homes near you <b>actually sold for.</b>' +
+                  ' Real closings, not an online estimate.</span>' +
+                  '<span class="sm">What sold <b>near you?</b></span>';
 
     var go = document.createElement('a');
     go.className = 'go';
     go.setAttribute('href', SELL);
-    go.textContent = 'Get My Home’s Value →';
+    go.textContent = 'Show Me →';
 
     inner.appendChild(q);
     inner.appendChild(go);
