@@ -85,6 +85,8 @@
   /* The data credit is housekeeping, not something to read — keep it small. */
   .foot .src{font-size:10.5px}
   .err{color:var(--silver-dark);font-size:13px}
+  /* Shown only when a reading came from cache rather than the live API. */
+  .asof{margin-top:6px;font-size:12px;line-height:1.35;color:var(--silver-dark)}
 
   @media (max-width:820px){
     .card{padding:14px 14px 10px}
@@ -143,6 +145,7 @@
           <div class="temp" id="temp">--<sup>°</sup></div>
           <div class="cond" id="cond">Loading…</div>
           <div class="feels" id="feels">&nbsp;</div>
+          <div class="asof" id="asof" hidden></div>
         </div>
       </div>
     </div>
@@ -225,8 +228,59 @@
     var l = a<=50?'Good':a<=100?'Moderate':a<=150?'Sensitive':a<=200?'Unhealthy':'Very Unhealthy';
     return Math.round(a)+' · '+l;
   }
+  /* Open-Meteo is a free service with rate limits. A 429 or a short outage used
+     to leave this card looking broken rather than degraded: --° where the
+     temperature belongs, the hometown comparison hidden outright, the Gulf
+     water row gone, and no explanation for any of it.
+
+     So cache every successful response and fall back to it. A bad API minute
+     now shows slightly old numbers with the time they were taken, which is a
+     fair thing to show someone; only when there is no usable cache does the
+     card admit it has nothing.
+
+     Caveat worth knowing: on the homepage this widget runs in an iframe from
+     another origin, which makes this third-party storage. Safari and friends
+     may refuse it outright. Every access is guarded, and where storage is
+     unavailable the widget simply behaves as it did before. */
+  var CACHE_MAX_AGE = 864e5;   // 24h — past that, stale weather is worse than none
+  var cacheServed = 0;         // newest cache timestamp actually used
+
+  function cacheGet(k){
+    try{
+      var raw = localStorage.getItem(k); if(!raw) return null;
+      var c = JSON.parse(raw);
+      if(!c || !c.d || !c.t) return null;
+      if(Date.now() - c.t > CACHE_MAX_AGE) return null;
+      return c;
+    }catch(e){ return null; }
+  }
+  function cachePut(k,d){
+    try{ localStorage.setItem(k, JSON.stringify({t:Date.now(), d:d})); }catch(e){}
+  }
+  function noteStale(t){
+    if(t <= cacheServed) return;
+    cacheServed = t;
+    var el = document.getElementById('asof'); if(!el) return;
+    try{
+      el.textContent = 'Live update unavailable — showing the last reading, from ' +
+        new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+      el.hidden = false;
+    }catch(e){}
+  }
   function getJSON(url){
-    return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+    var key = 'bsw_c_' + url;
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(j){
+      cachePut(key, j);
+      return j;
+    }).catch(function(err){
+      var c = cacheGet(key);
+      if(!c) throw err;
+      noteStale(c.t);
+      return c.d;
+    });
   }
 
   // ---------- Hometown comparison ----------
@@ -349,8 +403,12 @@
     bsTemp = c.temperature_2m;
     renderCompare();
   }).catch(function(){
-    $('cond').textContent = 'Weather unavailable';
+    // No live reading and nothing cached. Say so plainly rather than leaving
+    // the placeholder "--°" sitting there looking like a bug.
+    $('temp').innerHTML = '';
+    $('cond').textContent = 'Weather unavailable right now';
     $('cond').className = 'cond err';
+    $('feels').textContent = 'Please check back shortly.';
   });
 
 
