@@ -43,6 +43,62 @@
   }
 
   /* ---------------------------------------------------------------------
+   * 0) Mobile hero height
+   *
+   * On phones the homepage hero leaves a band of the background photo
+   * showing below the search panel, which reads as a glitch rather than a
+   * design. The cause: .cover is locked to the viewport height with a
+   * min-height of 750px, while its content (.cover-title) is absolutely
+   * positioned and finishes well above that. The leftover is photo.
+   *
+   * This cannot be fixed from the Custom Header Code. BoldTrail sets that
+   * min-height with !important from an ID-level selector in a stylesheet
+   * that loads AFTER the header box, so no rule we can write there wins on
+   * either specificity or order. An inline style set from script does win.
+   *
+   * Rather than hard-code a height, measure where the content actually
+   * ends and size the hero to it. That way it stays correct whatever
+   * markup BoldTrail serves, and on whatever screen.
+   * ------------------------------------------------------------------ */
+  function fitHero() {
+    try {
+      if (window.innerWidth > 820) return;
+      var cover = document.querySelector('.cover');
+      if (!cover) return;
+      var title = cover.querySelector('.cover-title');
+      if (!title) return;
+
+      // Measure against the natural height, not the one we last set.
+      cover.style.removeProperty('height');
+      var needed = Math.ceil(title.getBoundingClientRect().bottom -
+                             cover.getBoundingClientRect().top) + 12;
+
+      // Ignore nonsense readings (hidden hero, mid-build layout).
+      if (!(needed > 200) || needed > 2000) return;
+
+      cover.style.setProperty('min-height', '0', 'important');
+      cover.style.setProperty('height', needed + 'px', 'important');
+    } catch (e) {}
+  }
+
+  // BoldTrail finishes building the hero well after DOMContentLoaded, so
+  // retry a few times rather than trusting one moment.
+  function scheduleHeroFit() {
+    fitHero();
+    [400, 1200, 2500, 5000].forEach(function (ms) { setTimeout(fitHero, ms); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleHeroFit);
+  } else {
+    scheduleHeroFit();
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHero, 150);
+  }, { passive: true });
+
+  /* ---------------------------------------------------------------------
    * 1) Second-step tracking — one delegated listener for the whole page
    * ------------------------------------------------------------------ */
   document.addEventListener('click', function (e) {
