@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Hero | The Borg Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#242428; --charcoal-soft:#3A3A3E;
+    --rose:#C4947A; --rose-muted:#D4A898; --rose-light:#EAD8CF;
+    --cream:#FAF8F4; --silver:#B8BEC8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Jost',Helvetica,Arial,sans-serif;
+    background:linear-gradient(135deg,var(--charcoal) 0%,var(--charcoal-soft) 100%);
+    color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 20px;
+  }
+  .wrap{width:100%;max-width:980px;text-align:center}
+  .eyebrow{
+    font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);
+    display:inline-flex;align-items:center;gap:14px;margin-bottom:14px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";height:1px;width:48px;
+    background:linear-gradient(90deg,transparent,var(--rose));
+  }
+  .eyebrow::after{background:linear-gradient(90deg,var(--rose),transparent)}
+  h2{
+    font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;
+    font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:10px;
+  }
+  h2 em{font-style:italic;font-weight:400;color:var(--rose-muted)}
+  p.sub{
+    font-weight:300;font-size:clamp(15px,2vw,17px);line-height:1.7;
+    color:var(--rose-light);max-width:640px;margin:0 auto 22px;
+  }
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    flex:1 1 240px;max-width:300px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:16px 18px;text-decoration:none;color:var(--cream);
+    border:1px solid var(--rose);border-radius:4px;
+    transition:background .2s,color .2s,transform .2s;
+  }
+  .btn strong{
+    font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;line-height:1.2;
+  }
+  .btn span{font-size:13px;font-weight:300;letter-spacing:.04em;color:var(--silver)}
+  .btn:hover,.btn:focus-visible{background:var(--rose);color:var(--charcoal);transform:translateY(-2px);outline:none}
+  .btn:hover span,.btn:focus-visible span{color:var(--charcoal-soft)}
+  .btn.primary{background:var(--rose);color:var(--charcoal)}
+  .btn.primary span{color:var(--charcoal-soft)}
+  .btn.primary:hover,.btn.primary:focus-visible{background:var(--rose-light)}
+  .tools{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font-size:13px;font-weight:300;color:var(--silver)}
+  .tools .lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+  .tools > a{color:var(--cream);text-decoration:none;padding:4px 12px;border:1px solid rgba(212,168,152,.45);border-radius:999px;transition:background .2s,color .2s}
+  .tools > a:hover,.tools > a:focus-visible{background:var(--rose-light);color:var(--charcoal);outline:none}
+  .tools a.all{border-color:transparent;color:var(--rose-light);padding-left:2px;padding-right:2px;border-bottom:1px solid var(--rose);border-radius:0}
+  .tools a.all:hover{background:transparent;color:#fff}
+  @media (max-width:900px){.tools a.x{display:none}}
+  .tools .sep{width:1px;height:16px;background:rgba(184,190,200,.4);margin:0 6px}
+  .call{font-size:14px;font-weight:300;color:var(--silver)}
+  .call a{color:var(--rose-light);text-decoration:none;border-bottom:1px solid var(--rose)}
+  /* Tablet: keep the three buttons on one row so it all fits the 340px frame */
+  @media (min-width:601px) and (max-width:900px){
+    body{padding:18px 16px}
+    .eyebrow{margin-bottom:8px}
+    h2{font-size:34px;margin-bottom:6px}
+    p.sub{margin-bottom:16px}
+    .btns{gap:10px;flex-wrap:nowrap}
+    .btn{flex:1 1 0;min-width:0;padding:12px 10px}
+    .btn strong{font-size:19px}
+    .btn span{display:none}
+    .tools{margin-top:14px;font-size:12.5px}
+    .tools .sep{display:none}
+    .tools .call{flex-basis:100%}
+  }
+  /* Phone layout: everything must fit inside a 340px-tall frame */
+  @media (max-width:600px){
+    html,body{height:auto}
+    body{padding:14px 14px;display:block;min-height:0}
+    .eyebrow{display:none}
+    h2{font-size:26px;line-height:1.15;margin-bottom:6px}
+    p.sub{font-size:13.5px;line-height:1.45;margin-bottom:12px}
+    .btns{gap:8px}
+    .btn{flex:1 1 100%;max-width:none;padding:7px 14px;gap:0}
+    .btn strong{font-size:19px}
+    .btn span{display:none}
+    .tools{margin-top:9px;gap:6px 6px;font-size:12px}
+    .tools .sep{display:none}
+    .tools .call{flex-basis:100%}
+    .tools .lbl{display:none}
+    .tools > a{padding:3px 10px}
+    .call{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">The Borg Group &middot; Est. 2005</div>
+    <h2>What brings you to <em>Southwest Florida?</em></h2>
+    <p class="sub">Tell us where you are in the journey, and Mark and Dawn will take it from there.</p>
+
+    <div class="btns">
+      <!-- Buy: Buy With Us page (home search, sign-up, buyer guides) -->
+      <a class="btn primary" target="_top" rel="noopener"
+         href="https://blog.theborggroup.com/buy-with-us/">
+        <strong>I'm Buying a Home</strong><span>Search homes across Southwest Florida</span>
+      </a>
+      <!-- Sell: Sell With Us page -->
+      <a class="btn" target="_top" rel="noopener"
+         href="https://communities.theborggroup.com/widgets/sell-with-us/">
+        <strong>I'm Selling My Home</strong><span>Find out what your home could sell for</span>
+      </a>
+      <!-- Relocating -->
+      <a class="btn" target="_top" rel="noopener"
+         href="https://communities.theborggroup.com/southwest-florida-relocation-guide">
+        <strong>I'm Moving Here</strong><span>Your 2026 relocation guide</span>
+      </a>
+    </div>
+
+    <!-- Free tools strip: add a new chip here each time a tool launches -->
+    <nav class="tools" aria-label="Free tools">
+      <span class="lbl">Free tools</span>
+      <a href="https://blog.theborggroup.com/resources/flood-zone-lookup/" target="_top">Flood Zone Lookup</a>
+      <a href="https://blog.theborggroup.com/resources/seller-net-sheet/" target="_top">Seller Net Sheet</a>
+      <a class="x" href="https://blog.theborggroup.com/resources/mortgage-affordability-calculator/" target="_top">Mortgage Calculator</a>
+      <a class="x" href="https://blog.theborggroup.com/resources/southwest-florida-school-grades/" target="_top">School Grades</a>
+      <a class="x" href="https://blog.theborggroup.com/resources/southwest-florida-housing-market/" target="_top">Market Today</a>
+      <a class="all" href="https://blog.theborggroup.com/resources/" target="_top">See all free tools &rarr;</a>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="call">Prefer to talk? Call us at <a href="tel:2393504474" target="_top">239-350-4474</a> or <a href="https://www.theborggroup.com/pages/contact-us" target="_top" rel="noopener">contact us</a></span>
+    </nav>
+
+  </main>
+</body>
+</html>

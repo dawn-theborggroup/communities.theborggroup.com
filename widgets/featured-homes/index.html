@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Featured Homes | The Borg Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#242428; --charcoal-soft:#3A3A3E;
+    --rose:#C4947A; --rose-muted:#D4A898; --rose-light:#EAD8CF;
+    --silver:#B8BEC8; --silver-light:#E4E7ED; --silver-dark:#7A8290;
+    --gold:#C8A96E; --cream:#FAF8F4; --cream-warm:#F5F0EA;
+  }
+  html,body{overflow-y:hidden}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);font-family:'Jost',sans-serif;font-weight:300;color:var(--charcoal-soft);line-height:1.5;padding:14px 16px 8px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:2px}
+  .eyebrow::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,var(--rose),var(--rose-muted),transparent)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(22px,3vw,30px);color:var(--charcoal);line-height:1.15}
+  .all{color:var(--charcoal);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:2px;white-space:nowrap}
+  .all:hover{color:var(--rose)}
+  .links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .oh-link{background:var(--rose);color:#fff;border:0;padding:8px 14px;border-radius:2px}
+  .oh-link:hover{color:#fff;opacity:.88}
+
+  .stage{position:relative}
+  .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:var(--rose-muted) transparent}
+  .track::-webkit-scrollbar{height:6px}
+  .track::-webkit-scrollbar-thumb{background:var(--rose-muted);border-radius:3px}
+  .card{flex:0 0 220px;width:220px;min-width:220px;max-width:220px;scroll-snap-align:start;background:#fff;border:1px solid var(--silver-light);display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 8px 20px rgba(36,36,40,.12);transform:translateY(-2px)}
+  .card.borg{border-color:var(--gold)}
+  .photo{position:relative;width:100%;height:120px;flex:0 0 120px;background-size:cover!important;background-position:center!important;background:linear-gradient(135deg,var(--rose-light),var(--cream-warm)) center/cover no-repeat}
+  .oh{position:absolute;left:0;right:0;bottom:0;background:var(--gold);color:var(--charcoal);font-size:10px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:4px 6px;white-space:nowrap}
+  .badge{position:absolute;top:8px;left:8px;background:var(--charcoal);color:var(--silver);font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px}
+  .body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+  .price{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;color:var(--charcoal);line-height:1.2}
+  .addr{font-size:12.5px;color:var(--charcoal-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .area{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+  .specs{font-size:12px;color:var(--charcoal);padding:6px 0;border-top:1px solid var(--silver-light);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .specs i{font-style:normal;color:var(--silver);margin:0 5px}
+  .by{min-height:16px;font-size:9.5px;letter-spacing:.05em;color:var(--silver-dark);margin-bottom:8px}
+  .btns{display:flex;gap:6px;margin-top:auto}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 4px;border:1px solid var(--charcoal);transition:background .2s,color .2s}
+  .btn.primary{background:var(--charcoal);color:var(--cream)}
+  .btn.primary:hover{background:var(--rose);border-color:var(--rose)}
+  .btn.ghost{color:var(--charcoal)}
+  .btn.ghost:hover{background:var(--rose-light);border-color:var(--rose)}
+
+  .arrow{position:absolute;top:34%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--silver-light);background:#fff;color:var(--charcoal);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(36,36,40,.15);display:flex;align-items:center;justify-content:center;z-index:2}
+  .arrow:hover{background:var(--rose-light)}
+  .arrow.l{left:-8px}.arrow.r{right:-8px}
+  @media (max-width:560px){.arrow{display:none}.card{flex-basis:200px;width:200px;min-width:200px;max-width:200px}.photo{height:100px;flex-basis:100px}.btn{font-size:9px;letter-spacing:.06em;padding:8px 2px;white-space:nowrap}.oh{font-size:9px;letter-spacing:.06em}.head{margin-bottom:6px}.links{gap:10px;justify-content:flex-start}.all{font-size:10px;letter-spacing:.14em}}
+
+  .foot{margin-top:2px;font-size:10px;color:var(--silver-dark);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Featured Homes</div>
+      <h2>Homes We Love Right Now</h2>
+    </div>
+    <div class="links">
+      <a class="all" href="https://www.theborggroup.com/?quick=1&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;rtype=grid#rslt" target="_top">Search All Homes</a>
+      <a class="all oh-link" href="https://www.theborggroup.com/?quick=1&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;options%5B%5D=openhouses&amp;rtype=grid&amp;sortby=listings.visits+DESC#rslt" target="_top">This Week&rsquo;s Open Houses</a>
+    </div>
+  </div>
+  <div class="stage">
+    <button class="arrow l" id="prev" aria-label="Previous homes">&#8249;</button>
+    <div class="track" id="track"></div>
+    <button class="arrow r" id="next" aria-label="Next homes">&#8250;</button>
+  </div>
+  <p class="foot">The Borg Group at Downing-Frye Realty &middot; Est. 2005 &middot; Information deemed reliable but not guaranteed. Source: Southwest Florida MLS.</p>
+</div>
+
+<script>
+/* ============ DATA SOURCE ============
+   LIVE: publish the "Brokerage Listings" Google Sheet to the web as CSV
+   (File > Share > Publish to web > pick the sheet > CSV) and paste the link here.
+   Until then, the sample rows below show how it will look.
+
+   Sheet columns (row 1 = headers):
+   mls, address, city, community, price, beds, baths, sqft, dom, pin, extra, branded_url
+   - pin = Y keeps a home at the front of the row (The Borg Group listings)
+   - extra = optional spec like "1.25 Acres"
+   - branded_url = optional direct Netlify page for our own listings
+   The home link and the photo are built from the MLS number automatically. */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRguR1cSIJ6uOVqDPo7zQEfJ17p4Ys9Y_FsY1OIYeQFVuX3Wh8CpPZz7loVot6WrKqy9d-bDgypnSMr/pub?gid=1298817849&single=true&output=csv";
+const MAX_CARDS = 12;
+
+const SAMPLE_CSV = `mls,address,city,community,price,beds,baths,sqft,dom,pin,extra,branded_url
+226034052,23170 COCONUT SHORES DR,ESTERO,COCONUT SHORES,464800,3,2,1704,14,Y,,
+226018908,24000 CLAIRE ST,BONITA SPRINGS,SAN CARLOS ESTATES,1245000,4,3,,147,Y,1.25 Acres,
+226035854,23240 GRASSY PINE DR,ESTERO,MARSH LANDING,420000,3,2,1754,0,,,
+226036276,7021 LONE OAK BLVD,NAPLES,WALDEN OAKS,429000,3,2,1464,0,,,
+226035055,145 LUCILLE AVE,FORT MYERS,BELLE VUE PARK,125000,3,2,1308,1,,,
+226036070,9305 LA PLAYA CT #1613,BONITA SPRINGS,SPANISH WELLS,350000,3,2,1500,1,,,
+226034793,4728 WEST BLVD #N8,NAPLES,PARK SHORE,950000,4,3,2389,1,,,
+226035979,295 GRANDE WAY #1405,NAPLES,THE DUNES OF NAPLES,2225000,3,3.5,2609,1,,,
+226035414,1131 7TH AVE N,NAPLES,LAKE PARK,2799000,3+Den,2,2828,1,,,
+226033702,4450 BOTANICAL PLACE CIR #406,NAPLES,BOTANICAL PLACE,349000,3,2,1246,2,,,
+226035901,6440 SABLE RIDGE LN,NAPLES,LIVINGSTON WOODS,1950000,3+Den,3,2455,2,,,
+226036062,9700 MOONFLOWER LN,NAPLES,CAYMAS,1990000,3+Den,3.5,2627,2,,,
+226034256,5075 YACHT HARBOR DR #103,NAPLES,WINDSTAR,695000,3,2,1700,3,,,
+226034782,11918 HEATHER WOODS CT,NAPLES,TWIN EAGLES,725000,3,2,2162,3,,,`;
+
+/* ---------- helpers ---------- */
+function parseCSV(t){
+  const rows=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){ if(ch=='"'&&t[i+1]=='"'){c+='"';i++} else if(ch=='"'){q=false} else c+=ch }
+    else if(ch=='"') q=true;
+    else if(ch==','){r.push(c);c=""}
+    else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=""}
+    else if(ch!='\r') c+=ch;
+  }
+  if(c||r.length){r.push(c);rows.push(r)}
+  return rows;
+}
+function toObjects(csv){
+  const rows=parseCSV(csv).filter(r=>r.some(x=>x.trim()));
+  const head=rows.shift().map(h=>h.trim().toLowerCase());
+  return rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()]))).filter(h=>h.mls);
+}
+const esc=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const title=s=>String(s||"").toLowerCase().replace(/(^|[\s\-\/(])([a-z])/g,(m,a,b)=>a+b.toUpperCase())
+  .replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b/g,m=>m.toUpperCase()).replace(/#([a-z0-9-]+)/gi,(m,x)=>"#"+x.toUpperCase());
+const money=n=>{const v=Number(String(n).replace(/[^0-9.]/g,""));return v?"$"+v.toLocaleString("en-US"):esc(n)};
+const homeUrl=h=>"https://www.theborggroup.com/property/844-"+encodeURIComponent(h.mls);
+const photoUrl=h=>"https://d36xftgacqn2p.cloudfront.net/listingphotos844/"+encodeURIComponent(h.mls)+"-1.jpg";
+
+function ohBanner(h){
+  const t=(h.open_house||"").trim(); if(!t) return "";
+  const end=Date.parse(h.open_house_end||"");
+  if(!isNaN(end) && Date.now()>end) return "";
+  return `<span class="oh">${esc(t)}</span>`;
+}
+
+function pick(homes){
+  const pinned=homes.filter(h=>/^y/i.test(h.pin));
+  const rest=homes.filter(h=>!/^y/i.test(h.pin))
+    .sort((a,b)=>(Number(a.dom)||0)-(Number(b.dom)||0) || (Number(a.price)||0)-(Number(b.price)||0));
+  // twin listings (same price, beds, baths, sqft, community) show only once
+  const seen=new Set(), uniq=[];
+  rest.forEach(h=>{
+    const k=[h.price,h.beds,h.baths,h.sqft,(h.community||h.city||"").toLowerCase()].join("|");
+    if(seen.has(k)) return; seen.add(k); uniq.push(h);
+  });
+  return pinned.concat(uniq).slice(0,MAX_CARDS);
+}
+
+async function load(){
+  if(!SHEET_CSV_URL) return toObjects(SAMPLE_CSV);
+  try{
+    const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});
+    if(!res.ok) throw 0;
+    return toObjects(await res.text());
+  }catch(e){ return toObjects(SAMPLE_CSV); }
+}
+
+load().then(all=>{
+  const track=document.getElementById("track");
+  track.innerHTML=pick(all).map(h=>{
+    const borg=/^y/i.test(h.pin);
+    const isNew=!borg && Number(h.dom)<=7 && h.dom!=="";
+    const badge=isNew?"New":"Featured";
+    const specs=[
+      h.beds?`${esc(h.beds)} bd`:"",
+      h.baths?`${esc(h.baths)} ba`:"",
+      h.sqft?`${esc(Number(h.sqft.replace(/,/g,"")).toLocaleString("en-US"))} sf`:"",
+      h.extra?esc(h.extra):""
+    ].filter(Boolean).join("<i>&middot;</i>");
+    const area=[title(h.community),title(h.city)].filter(Boolean).join(" · ");
+    const buttons=h.branded_url
+      ? `<a class="btn primary" href="${esc(h.branded_url)}" target="_top">See the Home</a><a class="btn ghost" href="${esc(homeUrl(h))}" target="_top">Listing</a>`
+      : `<a class="btn primary" href="${esc(homeUrl(h))}" target="_top">View Home</a>`;
+    return `<article class="card ${borg?"borg":""}">
+      <div class="photo" style="background-image:url('${esc(photoUrl(h))}'),linear-gradient(135deg,#EAD8CF,#F5F0EA)"><span class="badge">${badge}</span>${ohBanner(h)}</div>
+      <div class="body">
+        <div class="price">${money(h.price)}</div>
+        <div class="addr" title="${esc(title(h.address))}">${esc(title(h.address))}</div>
+        <div class="area">${esc(area)}</div>
+        <div class="specs">${specs}</div>
+        <div class="by">Listed by Downing-Frye Realty, Inc.</div>
+        <div class="btns">${buttons}</div>
+      </div>
+    </article>`;
+  }).join("");
+  const step=()=>Math.max(220,track.clientWidth*0.8);
+  document.getElementById("prev").onclick=()=>track.scrollBy({left:-step()});
+  document.getElementById("next").onclick=()=>track.scrollBy({left:step()});
+});
+</script>
+</body>
+</html>
