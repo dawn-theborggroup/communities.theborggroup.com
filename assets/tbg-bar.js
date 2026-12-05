@@ -45,39 +45,82 @@
   /* ---------------------------------------------------------------------
    * 0) Mobile hero height
    *
-   * On phones the homepage hero leaves a band of the background photo
-   * showing below the search panel, which reads as a glitch rather than a
-   * design. The cause: .cover is locked to the viewport height with a
-   * min-height of 750px, while its content (.cover-title) is absolutely
-   * positioned and finishes well above that. The leftover is photo.
+   * On phones the homepage hero left stray bands of the background photo
+   * around the search panel, which read as a glitch rather than a design:
+   * a 16px sliver between the CLASSIC / SEARCH WITH AI toggle and the white
+   * search card, and a ~42px band below the card before the next section.
+   *
+   * The cause: .cover is locked to the viewport height with a min-height of
+   * 750px, while .cover-title is absolutely positioned and finishes well
+   * above that. The leftover is photo. The two slivers come from spacing
+   * BoldTrail puts around the panel — a margin-bottom on the toggle section
+   * and m-t-1 / p-b-3 on #horizontal-search.
    *
    * This cannot be fixed from the Custom Header Code. BoldTrail sets that
    * min-height with !important from an ID-level selector in a stylesheet
    * that loads AFTER the header box, so no rule we can write there wins on
    * either specificity or order. An inline style set from script does win.
    *
-   * Rather than hard-code a height, measure where the content actually
-   * ends and size the hero to it. That way it stays correct whatever
-   * markup BoldTrail serves, and on whatever screen.
+   * What we do: close that spacing, then end the photo at the bottom of the
+   * toggle, so the toggle reads as a tab sitting on the photo with the white
+   * search card flush beneath it. Measured rather than hard-coded, so it
+   * stays correct whatever markup BoldTrail serves and on whatever screen.
+   * (Dawn picked this of three rendered options, Dec 5 2026.)
    * ------------------------------------------------------------------ */
   function fitHero() {
     try {
       if (window.innerWidth > 820) return;
       var cover = document.querySelector('.cover');
       if (!cover) return;
-      var title = cover.querySelector('.cover-title');
-      if (!title) return;
+
+      // Close the gaps BoldTrail leaves above and below the search panel.
+      var toggle = cover.querySelector('.ai-search-toggle-section');
+      var search = cover.querySelector('#horizontal-search');
+      if (toggle) toggle.style.setProperty('margin-bottom', '0', 'important');
+      if (search) {
+        search.style.setProperty('margin-top', '0', 'important');
+        search.style.setProperty('padding-bottom', '0', 'important');
+      }
+
+      // Two different edges, which is why this is not one measurement:
+      //
+      //   photo  ends at the toggle, so the toggle reads as a tab on it;
+      //   cover  ends at the Search button, because .cover-title is
+      //          absolutely positioned — shrinking .cover does NOT pull its
+      //          content up, so a cover shorter than its content leaves the
+      //          search card overlapping the section below it. The cover
+      //          also paints black, so anything it exposes below the card
+      //          shows as a black band.
+      var photo = cover.querySelector('.cover-image');
+      var btn = search && search.querySelector('button.btn');
+      var bottomRef = btn ||
+                      (search && search.querySelector('.row')) ||
+                      cover.querySelector('.cover-title');
+      if (!bottomRef || !photo || !toggle) return;
 
       // Measure against the natural height, not the one we last set.
       cover.style.removeProperty('height');
-      var needed = Math.ceil(title.getBoundingClientRect().bottom -
-                             cover.getBoundingClientRect().top) + 12;
-
-      // Ignore nonsense readings (hidden hero, mid-build layout).
-      if (!(needed > 200) || needed > 2000) return;
-
+      photo.style.removeProperty('height');
       cover.style.setProperty('min-height', '0', 'important');
-      cover.style.setProperty('height', needed + 'px', 'important');
+      photo.style.setProperty('bottom', 'auto', 'important');
+
+      // .cover-title is vertically centred, so every change of height moves
+      // the content that we are measuring against. Each pass halves the
+      // error, so a handful of passes settles it to the pixel.
+      var last = -1;
+      for (var i = 0; i < 10; i++) {
+        var top = cover.getBoundingClientRect().top;
+        var coverH = Math.ceil(bottomRef.getBoundingClientRect().bottom - top);
+        var photoH = Math.ceil(toggle.getBoundingClientRect().bottom - top);
+
+        // Ignore nonsense readings (hidden hero, mid-build layout).
+        if (!(coverH > 200) || coverH > 2000 || !(photoH > 100)) return;
+
+        cover.style.setProperty('height', coverH + 'px', 'important');
+        photo.style.setProperty('height', photoH + 'px', 'important');
+        if (Math.abs(coverH - last) <= 1) break;
+        last = coverH;
+      }
     } catch (e) {}
   }
 
