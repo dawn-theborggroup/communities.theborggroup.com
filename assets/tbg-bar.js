@@ -267,9 +267,23 @@
       ev('seller_bar_dismiss');
     });
 
+    // Never cover the site's own primary call to action. On a phone the
+    // homepage Search button sits low enough that the bar lands on its
+    // bottom third (measured: 17px of a 56px button on an iPhone 13), so a
+    // tap meant for Search hits the bar instead. Hold the bar back while
+    // that button is on screen; scrolling past it is what lets it through.
+    function searchInView() {
+      var btn = document.getElementById('qs-submit');
+      if (!btn) return false;
+      var r = btn.getBoundingClientRect();
+      if (!r.height) return false;
+      return r.bottom > 0 && r.top < (window.innerHeight || 0);
+    }
+
     var shown = false;
     function reveal() {
       if (shown) return;
+      if (searchInView()) return;
       shown = true;
       bar.classList.add('on');
       ev('seller_bar_view');
