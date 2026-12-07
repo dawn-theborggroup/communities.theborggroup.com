@@ -140,5 +140,57 @@
     </nav>
 
   </main>
+
+  <!-- Google Analytics (G-Q8YTWVXK2J)
+       ===========================================================
+       This widget is an iframe on the homepage, so the parent page's click
+       tracking in assets/tbg-bar.js never sees anything in here - its
+       listener is bound to a different document. The result was that the
+       three questions this hero asks (buying, selling, moving here) were
+       the clearest statement of intent anyone makes on the site, and none
+       of them reached GA4 at all.
+
+       Event names deliberately match tbg-bar.js, so a phone or tool click
+       from inside the hero lands in the same bucket as one from outside
+       it, with a placement parameter to tell them apart. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8YTWVXK2J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-Q8YTWVXK2J');
+
+    (function () {
+      function ev(name, params) {
+        try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+      }
+
+      ev('hero_view');
+
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        var href = (a.getAttribute('href') || '').toLowerCase();
+        var label = ((a.querySelector('strong') || a).textContent || '').trim().slice(0, 60);
+
+        if (a.classList.contains('btn')) {
+          var intent = href.indexOf('buy-with-us') > -1 ? 'buy'
+                     : href.indexOf('sell-with-us') > -1 ? 'sell'
+                     : href.indexOf('relocation-guide') > -1 ? 'relocate'
+                     : 'unknown';
+          ev('hero_intent_click', { intent: intent, link_text: label });
+          return;
+        }
+
+        if (href.indexOf('tel:') === 0) {
+          ev('phone_click', { link_text: label, placement: 'home_hero' });
+        } else if (href.indexOf('/resources/') > -1) {
+          ev('tool_click', { link_text: label, placement: 'home_hero' });
+        } else if (href.indexOf('/pages/contact-us') > -1) {
+          ev('contact_click', { link_text: label, placement: 'home_hero' });
+        }
+      }, true);
+    })();
+  </script>
 </body>
 </html>
