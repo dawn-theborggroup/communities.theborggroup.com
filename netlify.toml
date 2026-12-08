@@ -4,3 +4,9 @@
 [build]
   publish = "."
   command = ""
+
+# The weather widget calls /api/weather instead of Open-Meteo directly, so the
+# edge can cache one upstream reading for everybody. See the comment at the top
+# of netlify/functions/weather.mjs for why.
+[functions]
+  directory = "netlify/functions"
