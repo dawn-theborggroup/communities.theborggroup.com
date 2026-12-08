@@ -41,6 +41,24 @@ h2 em{color:var(--rosem);font-style:italic}
 .proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(184,190,200,.25)}
 .proof div{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
 .proof b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:0;text-transform:none;color:var(--gold);font-weight:500}
+  /* This slot used to read "Since 2005 / Platinum Award / Mark & Dawn". Every
+     agent claims that and none of it is checkable while someone is standing on
+     the page. Two lines of this widget's own copy promise "live neighborhood
+     data" and "real sales, not guesses", and the widget then showed none. This
+     shows it: the real closings, from the same feed as the homepage ticker. */
+  .proof{display:block;margin-top:14px;padding-top:12px}
+  .mkt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .mkt-lab{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+  #mktArea{font-family:'Jost',sans-serif;font-size:12px;color:var(--gold);background:transparent;
+    border:0;border-bottom:1px solid var(--rose);padding:2px 18px 3px 2px;cursor:pointer}
+  #mktArea option{color:#242428}
+  .mkt-rows{display:flex;flex-wrap:wrap;gap:6px 26px}
+  .mkt-row{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+  .mkt-row b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.15;
+    letter-spacing:0;text-transform:none;color:var(--gold);font-weight:500}
+  .mkt-row i{font-style:normal;display:block;font-size:10px;letter-spacing:.12em;color:var(--silver-dark);margin-top:2px}
+  .mkt-wait,.mkt-note{font-size:10px;letter-spacing:.06em;color:var(--silver-dark)}
+  .mkt-note{margin-top:6px}
 .formside{padding:40px 40px 32px;background:#fff;display:flex;flex-direction:column}
 .formside h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:29px;line-height:1.15;color:var(--ch)}
 .formside .sub{font-size:13.5px;line-height:1.65;color:var(--chs);margin:8px 0 20px}
@@ -103,10 +121,21 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
       </ul>
     </div>
 
-    <div class="proof">
-      <div><b>Since 2005</b>Serving SW Florida</div>
-      <div><b>Platinum Award</b>Downing-Frye Realty</div>
-      <div><b>Mark &amp; Dawn</b>One husband-and-wife team</div>
+    <div class="proof" id="mkt">
+      <div class="mkt-head">
+        <span class="mkt-lab">What sellers are getting in</span>
+        <select id="mktArea" aria-label="Choose your area">
+          <option value="bonita-springs">Bonita Springs</option>
+          <option value="bonita-beach">Bonita Beach</option>
+          <option value="estero">Estero</option>
+          <option value="naples">Naples</option>
+          <option value="fort-myers">Fort Myers</option>
+          <option value="fort-myers-beach">Fort Myers Beach</option>
+          <option value="cape-coral">Cape Coral</option>
+        </select>
+      </div>
+      <div class="mkt-rows" id="mktRows"><div class="mkt-wait">Loading the latest closings&hellip;</div></div>
+      <div class="mkt-note" id="mktNote"></div>
     </div>
     <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(184,190,200,.18)">
       <a href="https://blog.theborggroup.com/sell-with-us/" target="_top" style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--silver);text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:2px">Read our seller guides &amp; FAQ &rsaquo;</a>
@@ -123,14 +152,15 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
         <input type="hidden" name="form-name" value="sell-with-us">
         <input type="hidden" name="situation" id="situation" value="My home didn't sell (expired / withdrawn)">
         <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f"><label for="address">Property address</label><input id="address" name="address" autocomplete="street-address" required></div>
+        <div class="f"><label for="timeline">When would you like to sell?</label>
+          <select id="timeline" name="timeline"><option>As soon as possible</option><option>In the next 3 months</option><option>3 to 6 months</option><option>Just exploring for now</option></select></div>
+        <input type="hidden" name="area" id="areaField" value="">
         <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
         <div class="row">
           <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
           <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
         </div>
-        <div class="f"><label for="address">Property address</label><input id="address" name="address" autocomplete="street-address" required></div>
-        <div class="f"><label for="timeline">When would you like to sell?</label>
-          <select id="timeline" name="timeline"><option>As soon as possible</option><option>In the next 3 months</option><option>3 to 6 months</option><option>Just exploring for now</option></select></div>
         <button class="btn" type="submit" id="go">Show me the plan</button>
         <p class="err" id="err">Something went wrong sending that. Please call us at 239-350-4474.</p>
         <p class="fine">By sending this, you agree that The Borg Group may contact you by phone, text or email about your home. No obligation, and we never share your information. If your home is currently listed with another real estate broker, this is not intended as a solicitation of that listing.</p>
@@ -164,6 +194,57 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
   // These three events make the drop-off visible.
   function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(x){}}
   ev('sell_widget_view',{mode:(w.getAttribute('data-mode')||'unknown')});
+
+  /* Live closings, from the same feed as the homepage ticker. A seller who can
+     see that houses in their area are closing at 96% of asking has a reason to
+     believe the next question is worth answering; "Since 2005" does not do that
+     work. Area choice also rides along on the lead, so the first reply can be
+     about their market rather than generic. */
+  (function(){
+    var MT = 'https://blog.theborggroup.com/data/market-ticker.json';
+    var sel = document.getElementById('mktArea'),
+        rows = document.getElementById('mktRows'),
+        note = document.getElementById('mktNote'),
+        hidden = document.getElementById('areaField');
+    if (!sel || !rows) return;
+    var byId = {}, label = '', shown = false;
+
+    function money(n){ return n >= 1e6 ? '$' + (n/1e6).toFixed(2).replace(/\.?0+$/,'') + 'M'
+                                       : '$' + Math.round(n/1000) + 'K'; }
+    function row(title, seg){
+      if (!seg || seg.medianSold == null) return '';
+      var s2l = seg.saleToList != null ? '<i>' + seg.saleToList + '% of asking</i>' : '';
+      return '<div class="mkt-row"><b>' + money(seg.medianSold) + '</b>' + title +
+             (seg.sold != null ? ' &middot; ' + seg.sold + ' sold' : '') + s2l + '</div>';
+    }
+    function draw(){
+      var a = byId[sel.value];
+      if (hidden) hidden.value = sel.options[sel.selectedIndex].text;
+      if (!a) { rows.innerHTML = '<div class="mkt-wait">Numbers for this area are not available right now.</div>';
+                note.textContent = ''; return; }
+      var html = row('Houses', a.sf) + row('Condos', a.condo);
+      rows.innerHTML = html || '<div class="mkt-wait">Numbers for this area are not available right now.</div>';
+      note.textContent = 'Closed sales in the last ' + (a.soldDays || 45) + ' days' +
+                         (label ? ' \u00b7 updated ' + label : '') + '. Southwest Florida MLS.';
+      if (!shown) { shown = true; ev('sell_widget_proof_shown', { area: sel.value }); }
+    }
+
+    sel.addEventListener('change', function(){ draw(); ev('sell_widget_area_change', { area: sel.value }); });
+
+    fetch(MT, { cache: 'no-cache' })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        (d.areas || []).forEach(function(a){ byId[a.id] = a; });
+        label = d.updatedLabel || '';
+        draw();
+      })
+      .catch(function(){
+        /* Never leave a spinner sitting there. Say nothing rather than guess. */
+        rows.innerHTML = '<div class="mkt-wait">Live numbers are unavailable for a moment \u2014 ask us and we will send them.</div>';
+        note.textContent = '';
+        if (hidden && sel) hidden.value = sel.options[sel.selectedIndex].text;
+      });
+  })();
   var started=false;
   f.addEventListener('input',function(e){
     if(started)return; if(!e.target||e.target.name==='bot-field')return;
