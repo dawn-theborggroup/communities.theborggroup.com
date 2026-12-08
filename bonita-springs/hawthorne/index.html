@@ -181,6 +181,22 @@
   </div>
 </section>
 
+<!-- MARKET SNAPSHOT -->
+<section class="sec" id="market-snapshot" style="background:#f5f0ea;border-bottom:1px solid #e6dfd5">
+  <div class="mx">
+    <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+      <div><div class="eyebrow">Market Snapshot</div><h2 class="D">What homes in <em style="color:#C4947A">Hawthorne</em> are doing right now</h2></div>
+      <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:#242428;background:#EAD8CF;padding:8px 14px;margin:0">Updated <span data-gk="updated">December 8, 2026</span></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px"><div style="background:#fff;border-top:3px solid #C4947A;padding:22px 18px"><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A8290;font-weight:500;margin-bottom:8px">Single-family median sold</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#242428;line-height:1.1" data-gk="sf_sold_med">$629,000</div><div style="font-size:12px;color:#6b6560;margin-top:6px;line-height:1.5">Last 12 months</div></div><div style="background:#fff;border-top:3px solid #C4947A;padding:22px 18px"><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A8290;font-weight:500;margin-bottom:8px">Coach homes listed</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#242428;line-height:1.1" data-gk="mf_forsale_n">2</div><div style="font-size:12px;color:#6b6560;margin-top:6px;line-height:1.5">Median asking <span data-gk="mf_ask_med">$397,500</span></div></div><div style="background:#fff;border-top:3px solid #C4947A;padding:22px 18px"><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A8290;font-weight:500;margin-bottom:8px">Homes for sale</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#242428;line-height:1.1" data-gk="forsale_n">4</div><div style="font-size:12px;color:#6b6560;margin-top:6px;line-height:1.5">On the market today</div></div><div style="background:#fff;border-top:3px solid #C4947A;padding:22px 18px"><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A8290;font-weight:500;margin-bottom:8px">Single-family months of supply</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#242428;line-height:1.1" data-gk="sf_supply">3.4</div><div style="font-size:12px;color:#6b6560;margin-top:6px;line-height:1.5">At the last 12 months&rsquo; pace</div></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px">
+      <a class="btn-gold" href="https://communities.theborggroup.com/bonita-springs/hawthorne/market-report/">See the full Hawthorne market report &rarr;</a>
+      <span style="font-size:13px;color:#6b6560">Thinking of selling? The report shows what is selling, at what price, and what it means for your home.</span>
+    </div>
+  </div>
+</section>
+<script>(function(){function m(v){return v==null?"":"$"+Math.round(v).toLocaleString("en-US")}function set(k,v){var e=document.querySelector('#market-snapshot [data-gk="'+k+'"]');if(e&&v!==undefined&&v!=="")e.textContent=v}fetch("https://borg-market-data.netlify.app/hawthorne.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.stats||!d.segments)return;var a=d.segments.sf,b=d.segments.mf;set("updated",d.updated_label);set("forsale_n",String(d.stats.forsale_n));if(a){set("sf_sold_med",m(a.sold_med));set("sf_supply",a.supply==null?"\u2014":a.supply.toFixed(1))}if(b){set("mf_forsale_n",String(b.forsale_n));set("mf_ask_med",b.ask_med?m(b.ask_med):"none listed")}}).catch(function(){})})();</script>
+
 <section class="sec">
   <div class="mx">
     <div class="eyebrow">Amenities</div>
