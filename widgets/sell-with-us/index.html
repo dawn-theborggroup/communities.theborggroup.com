@@ -49,9 +49,17 @@ h2 em{color:var(--rosem);font-style:italic}
   .proof{display:block;margin-top:14px;padding-top:12px}
   .mkt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .mkt-lab{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
-  #mktArea{font-family:'Jost',sans-serif;font-size:12px;color:var(--gold);background:transparent;
-    border:0;border-bottom:1px solid var(--rose);padding:2px 18px 3px 2px;cursor:pointer}
-  #mktArea option{color:#242428}
+  /* The area picker has to read as something you can change: a gold pill with its own chevron,
+     sized to the area name (not stretched across the panel), plus a short hint beside it. */
+  #mktArea{-webkit-appearance:none;-moz-appearance:none;appearance:none;width:auto;max-width:100%;
+    font-family:'Jost',sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--gold);
+    background:rgba(196,165,94,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c4a55e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+    border:1px solid var(--gold);border-radius:999px;padding:7px 38px 7px 16px;cursor:pointer;
+    transition:background-color .2s,border-color .2s}
+  #mktArea:hover,#mktArea:focus{background-color:rgba(196,165,94,.26);border-color:#e0c47e;outline:none}
+  #mktArea:focus-visible{box-shadow:0 0 0 2px rgba(224,196,126,.45)}
+  #mktArea option{color:#242428;background:#fff}
+  .mkt-hint{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-dark)}
   .mkt-rows{display:flex;flex-wrap:wrap;gap:6px 26px}
   .mkt-row{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
   .mkt-row b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.15;
@@ -133,6 +141,7 @@ input:focus,select:focus{border-color:var(--rose);background:#fff}
           <option value="fort-myers-beach">Fort Myers Beach</option>
           <option value="cape-coral">Cape Coral</option>
         </select>
+        <span class="mkt-hint" aria-hidden="true">7 areas &middot; pick yours</span>
       </div>
       <div class="mkt-rows" id="mktRows"><div class="mkt-wait">Loading the latest closings&hellip;</div></div>
       <div class="mkt-note" id="mktNote"></div>
