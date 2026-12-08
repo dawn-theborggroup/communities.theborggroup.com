@@ -756,12 +756,12 @@
   // On an individual community report the seller line used to offer the reader
   // what they had just finished reading: "see what homes near you actually sold
   // for", to someone looking at exactly that. The report is the proof, so the
-  // bar asks the next question instead. The hub keeps the original line, since
-  // nobody there has seen a community's numbers yet.
+  // bar asks the next question instead. The hub now shows every community's numbers
+  // too, so it asks the same next question.
   var isReport = path.indexOf('/market-report/') > -1;  // one community's report
   var isHub = path.indexOf('/market-reports') > -1;     // the index of them all
   var isSeller = isReport || isHub;
-  var copy = isReport
+  var copy = (isReport || isHub)
     ? { full: 'You’ve seen what the community sold for. <b>What would your home sell for?</b>', short: 'What would <b>yours</b> sell for?', cta: 'Show Me →', href: SELL }
     : isHub
     ? { full: 'See what homes near you <b>actually sold for.</b> Real closings, not an online estimate.', short: 'What sold <b>near you?</b>', cta: 'Show Me →', href: SELL }
