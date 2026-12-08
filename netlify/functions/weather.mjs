@@ -23,6 +23,7 @@
  * HOW THE CACHING WORKS
  *   netlify-cdn-cache-control governs Netlify's edge, separately from what the
  *   browser is told:
+ *     durable                 use the shared cache, not just one edge node
  *     s-maxage=600            one upstream call per 10 minutes, at most
  *     stale-while-revalidate  serve the cached copy instantly, refresh behind
  *     stale-if-error=86400    if Open-Meteo is down, keep serving the last
@@ -91,8 +92,13 @@ export default async (req) => {
         // What the browser keeps, kept short so a visitor is never far behind.
         'cache-control': 'public, max-age=300',
         // What the edge keeps, which is where the real saving is.
+        // 'durable' is not optional: without it Netlify reports
+        // `cache-status: "Netlify Durable"; fwd=bypass` and every request
+        // goes upstream, which defeats the entire point of this function.
+        // Measured on the deploy preview before this directive was added:
+        // three consecutive calls, three misses.
         'netlify-cdn-cache-control':
-          'public, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400'
+          'public, durable, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400'
       }
     });
   } catch (e) {
@@ -102,7 +108,7 @@ export default async (req) => {
       headers: {
         'content-type': JSON_TYPE,
         'cache-control': 'no-store',
-        'netlify-cdn-cache-control': 'public, s-maxage=0, stale-if-error=86400'
+        'netlify-cdn-cache-control': 'public, durable, s-maxage=0, stale-if-error=86400'
       }
     });
   }
