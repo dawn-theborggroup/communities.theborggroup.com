@@ -14,6 +14,10 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
+  /* No visible scrollbar inside the homepage iframe. The page also tells the parent its height
+     (see the end of this file), and assets/tbg-bar.js on www.theborggroup.com sizes the iframe to fit. */
+  html{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar{display:none}
   body{font-family:'Jost',Arial,sans-serif;font-weight:300;color:var(--charcoal-soft);background:transparent;line-height:1.5;padding:8px;min-height:100%}
   .card{min-height:100%;display:flex;flex-direction:column;padding:18px 22px 14px;background:linear-gradient(135deg,var(--cream) 0%,var(--cream-warm) 100%);border:2px solid var(--rose-muted);border-radius:14px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6px var(--rose-light),0 8px 24px rgba(36,36,40,.12)}
   .eyebrow{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:500;display:flex;align-items:center;gap:12px}
@@ -425,6 +429,31 @@
   });
 
 
+})();
+</script>
+<script>
+// Tell the page that embeds this widget how tall it is, so the iframe can fit it exactly
+// (assets/tbg-bar.js listens for this on www.theborggroup.com). The card stretches to fill the
+// iframe, so measure it with that stretch switched off.
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function size(){
+    try{
+      var c = document.querySelector('.card'); if(!c) return;
+      var mh = c.style.minHeight; c.style.minHeight = '0';
+      var cs = getComputedStyle(document.body);
+      var h = Math.ceil(c.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
+      c.style.minHeight = mh;
+      if (h && Math.abs(h - last) > 1){ last = h; parent.postMessage({borgWidget:'weather', height:h}, '*'); }
+    }catch(e){}
+  }
+  window.addEventListener('load', size);
+  window.addEventListener('resize', size);
+  // The forecast arrives after the page loads and changes the card's contents; re-measure then.
+  var t; function soon(){ clearTimeout(t); t = setTimeout(size, 60); }
+  if (window.MutationObserver) try{ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){}
+  setTimeout(size, 1500); setTimeout(size, 4000);
 })();
 </script>
 </body>

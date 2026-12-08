@@ -51,6 +51,30 @@
   }
 
   /* ---------------------------------------------------------------------
+   * Widget heights
+   *
+   * The weather widget (communities.theborggroup.com/widgets/weather/) is
+   * embedded on the homepage in an iframe with a fixed height from BoldTrail.
+   * When the forecast ran taller than that box, the iframe showed its own
+   * scrollbar. The widget now reports its real height, and this sizes the
+   * iframe to fit, at every screen width. Only messages that come from that
+   * exact iframe are acted on.
+   * ------------------------------------------------------------------- */
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.borgWidget !== 'weather' || !(d.height > 100 && d.height < 3000)) return;
+    if (e.origin !== 'https://communities.theborggroup.com') return;
+    var frames = document.getElementsByTagName('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].contentWindow === e.source) {
+        frames[i].style.height = Math.ceil(d.height) + 'px';
+        frames[i].setAttribute('scrolling', 'no');
+        break;
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------------------
    * 0) Mobile hero height
    *
    * On phones the homepage hero left stray bands of the background photo
