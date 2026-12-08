@@ -36,7 +36,15 @@
   // Never render inside an embedded widget (the sell-with-us iframe, etc.)
   if (window.top !== window.self) return;
 
-  var SELL = 'https://communities.theborggroup.com/widgets/sell-with-us/?mode=fresh';
+  // The bar promises closings, so it has to open a page that shows closings.
+  // It used to open the sell-with-us lead form, which asks for an address
+  // before it gives anything back: the copy made a promise the destination
+  // did not keep. The housing market page covers all seven areas (Naples,
+  // Bonita Springs, Bonita Beach, Fort Myers Beach, Estero, Fort Myers, Cape
+  // Coral) and is refreshed every morning, so whoever clicks finds their own
+  // area. That page carries this same bar, which is where the free-plan offer
+  // picks the visitor back up — promise, proof, then the ask.
+  var MARKET = 'https://blog.theborggroup.com/resources/southwest-florida-housing-market/';
 
   function ev(name, params) {
     try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
@@ -151,6 +159,12 @@
     var t = (a.textContent || '').trim().slice(0, 60);
     var src = a.closest('#tbg-sbar') ? 'seller_bar' : 'page';
 
+    // The bar's own button gets its own event, so the bar stays readable as a
+    // funnel (seller_bar_view -> seller_bar_click -> what they do next). Left
+    // to the rules below it would land in tool_click with every other resource
+    // link and stop being countable on its own.
+    if (src === 'seller_bar') { ev('seller_bar_click', { link_text: t }); return; }
+
     if (h.indexOf('tel:') === 0) ev('phone_click', { link_text: t });
     else if (h.indexOf('sms:') === 0) ev('text_click', { link_text: t });
     else if (h.indexOf('mailto:') === 0) ev('email_click', { link_text: t });
@@ -252,7 +266,7 @@
 
     var go = document.createElement('a');
     go.className = 'go';
-    go.setAttribute('href', SELL);
+    go.setAttribute('href', MARKET);
     go.textContent = 'Show Me →';
 
     inner.appendChild(q);
