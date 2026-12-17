@@ -18,6 +18,16 @@
 /san-carlos-estates      /bonita-springs/san-carlos-estates/  301!
 /vivid-shores            /bonita-springs/vivid-shores/        301!
 
+# --- Paths that belong to the other two Borg Group sites ---
+# Googlebot asked this site for /resources/ and /pages/contact-us and got 404s.
+# It had found those paths as strings in the click tracker, not as links (#42).
+# The strings are gone, but three sites share this domain, so a mistyped or
+# mis-copied link can still land someone here. Send them to the real page
+# instead of a dead end. Neither folder exists on this site, so nothing is
+# shadowed.
+/resources/*       https://blog.theborggroup.com/resources/:splat   301!
+/pages/*           https://www.theborggroup.com/pages/:splat        301!
+
 # ============================================================
 # NOT redirected (URLs unchanged):
 #   /southwest-florida-relocation-guide
