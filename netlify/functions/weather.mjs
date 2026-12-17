@@ -68,6 +68,15 @@ const UPSTREAM = {
 
 const JSON_TYPE = 'application/json; charset=utf-8';
 
+// Googlebot finds '/api/weather' as a string in the weather widget's
+// JavaScript and calls it with no query string, which answers 400. That is
+// correct for the endpoint but it showed up in Search Console as a crawl
+// error. A _headers rule does not fix it: Netlify applies _headers to static
+// files only, never to a function's response, so the header has to be set
+// here. Every path below carries it, including the error paths, because those
+// are the ones a crawler actually reaches.
+const NO_ROBOTS = { 'x-robots-tag': 'noindex' };
+
 export default async (req) => {
   const set = new URL(req.url).searchParams.get('set');
   const upstream = UPSTREAM[set];
@@ -75,7 +84,7 @@ export default async (req) => {
   if (!upstream) {
     return new Response(JSON.stringify({ error: 'unknown set' }), {
       status: 400,
-      headers: { 'content-type': JSON_TYPE, 'cache-control': 'no-store' }
+      headers: { 'content-type': JSON_TYPE, 'cache-control': 'no-store', ...NO_ROBOTS }
     });
   }
 
@@ -98,7 +107,8 @@ export default async (req) => {
         // Measured on the deploy preview before this directive was added:
         // three consecutive calls, three misses.
         'netlify-cdn-cache-control':
-          'public, durable, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400'
+          'public, durable, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400',
+        ...NO_ROBOTS
       }
     });
   } catch (e) {
@@ -108,7 +118,8 @@ export default async (req) => {
       headers: {
         'content-type': JSON_TYPE,
         'cache-control': 'no-store',
-        'netlify-cdn-cache-control': 'public, durable, s-maxage=0, stale-if-error=86400'
+        'netlify-cdn-cache-control': 'public, durable, s-maxage=0, stale-if-error=86400',
+        ...NO_ROBOTS
       }
     });
   }
