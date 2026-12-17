@@ -184,9 +184,9 @@
 
         if (href.indexOf('tel:') === 0) {
           ev('phone_click', { link_text: label, placement: 'home_hero' });
-        } else if (href.indexOf('/resources/') > -1) {
+        } else if (href.indexOf('blog.theborggroup.com/resources/') > -1) {
           ev('tool_click', { link_text: label, placement: 'home_hero' });
-        } else if (href.indexOf('/pages/contact-us') > -1) {
+        } else if (href.indexOf('www.theborggroup.com/pages/contact-us') > -1) {
           ev('contact_click', { link_text: label, placement: 'home_hero' });
         }
       }, true);

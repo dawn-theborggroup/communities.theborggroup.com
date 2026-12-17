@@ -452,9 +452,9 @@
     else if(h.indexOf('mailto:') === 0) ev('email_click', {link_text: t, placement: where});
     else if(h.indexOf('sell-with-us') > -1) ev('home_value_click', {link_text: t, placement: where});
     else if(h.indexOf('buy-with-us') > -1) ev('home_search_click', {link_text: t, placement: where});
-    else if(h.indexOf('/resources/') > -1) ev('tool_click', {link_text: t, placement: where});
+    else if(h.indexOf('blog.theborggroup.com/resources/') > -1) ev('tool_click', {link_text: t, placement: where});
     else if(h.indexOf('login.php') > -1) ev('listing_alerts_click', {link_text: t, placement: where});
-    else if(h.indexOf('/pages/contact-us') > -1) ev('contact_click', {link_text: t, placement: where});
+    else if(h.indexOf('www.theborggroup.com/pages/contact-us') > -1) ev('contact_click', {link_text: t, placement: where});
   }, true);
 
   var path = location.pathname.toLowerCase();
